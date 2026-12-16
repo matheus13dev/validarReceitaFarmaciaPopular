@@ -1,0 +1,31 @@
+<section class="card-validacao">
+  <h1 class="titulo">Validação de receita de farmácia popular</h1>
+
+  <form #formReceita="ngForm">
+    <div class="campo-grupo">
+      <label class="campo-label" for="dataReceita">Data da receita:</label>
+      <input
+        id="dataReceita"
+        class="campo-data"
+        type="date"
+        name="dataReceita"
+        [(ngModel)]="dataReceita"
+      />
+    </div>
+
+    <button
+      class="btn-calcular"
+      type="button"
+      (click)="calcularValidadePopular()"
+    >
+      Calcular validade
+    </button>
+  </form>
+
+  @if (resultado) {
+    <p class="resultado-box">{{ resultado }}</p>
+  }
+  <app-creditos-component></app-creditos-component>
+</section>
+
+
